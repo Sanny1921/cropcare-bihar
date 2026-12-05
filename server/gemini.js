@@ -1,4 +1,6 @@
 // One Gemini vision call per photo. No agent loop, no tools.
+const { normalizeReply } = require('./reply');
+
 const KEY = process.env.GEMINI_API_KEY || '';
 const MODELS = ['gemini-flash-lite-latest', 'gemini-flash-latest'];
 const TIMEOUT_MS = 25000;
@@ -50,10 +52,7 @@ async function diagnose(imageB64, crop, lang) {
       if (!res.ok) { lastError = `gemini_${res.status}`; continue; }
       const data = await res.json();
       const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const result = JSON.parse(text.replace(/```json|```/g, '').trim());
-      if (result.is_crop_photo !== true || result.status === 'not_a_crop') return { status: 'not_a_crop' };
-      if (result.plant_part_visible !== true) return { status: 'no_leaf' };
-      return result;
+      return normalizeReply(text);
     } catch (err) {
       lastError = String(err.message || err);
     }
