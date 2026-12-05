@@ -3,9 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CropCare Bihar - Crop Health Check</title>
-<meta name="description" content="Take a photo of your crop. Get simple advice on pests and disease.">
-<meta name="theme-color" content="#1b5e20">
+<title>CropCare Bihar - Free AI Crop Disease and Pest Check from a Photo</title>
+<meta name="description" content="CropCare Bihar helps farmers in Bihar find crop disease and pests from one photo. Simple steps, works on weak networks, built for AgriTech Bihar.">
+<meta name="keywords" content="crop disease detection, Bihar farmers, plant disease AI, pest identification, paddy, wheat, maize, potato, mustard, agritech">
+<meta name="author" content="KREATION">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cropcare-bihar-fra.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CropCare Bihar - Check your crop with one photo">
+<meta property="og:description" content="Take a photo of a sick leaf. Get simple advice on what is wrong and what to do. Made for farmers in Bihar.">
+<meta property="og:url" content="https://cropcare-bihar-fra.onrender.com/">
+<meta property="og:image" content="https://cropcare-bihar-fra.onrender.com/icon.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CropCare Bihar - Check your crop with one photo">
+<meta name="twitter:description" content="AI crop health check for Bihar farmers. One photo, simple advice.">
+<meta name="theme-color" content="#14532d">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CropCare Bihar",
+  "url": "https://cropcare-bihar-fra.onrender.com/",
+  "applicationCategory": "AgricultureApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Photo based crop disease and pest check for farmers in Bihar, India. Gives simple steps in plain English and works on weak networks.",
+  "inLanguage": "en",
+  "audience": { "@type": "Audience", "audienceType": "Farmers in Bihar, India" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "creator": { "@type": "Organization", "name": "KREATION" }
+}
+</script>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="stylesheet" href="/css/styles.css">
@@ -32,32 +59,37 @@
   </defs>
 </svg>
 
-<header class="top">
-  <svg class="ico logo"><use href="#i-plant"/></svg>
-  <div>
+<header class="hero" role="banner">
+  <div class="hero-text">
     <h1>CropCare Bihar</h1>
     <p>Check your crop with one photo</p>
   </div>
+  <svg class="field" viewBox="0 0 360 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="300" cy="28" r="16" fill="#f5b301"/>
+    <path d="M0 62c60-20 120-20 180-6s120 10 180-8v42H0Z" fill="#2f7d4a"/>
+    <path d="M0 76c70-14 140-14 200-2s110 4 160-6v22H0Z" fill="#16a34a"/>
+    <g fill="none" stroke="#bbf7d0" stroke-width="3" stroke-linecap="round"><path d="M40 90V68M40 74c-6-2-8-6-8-10M40 74c6-2 8-6 8-10"/><path d="M90 90V70M90 76c-6-2-8-6-8-10M90 76c6-2 8-6 8-10"/><path d="M140 90V66M140 72c-6-2-8-6-8-10M140 72c6-2 8-6 8-10"/></g>
+  </svg>
 </header>
 <div id="netStatus" class="net-status" hidden>No internet. Saved advice works.</div>
 
-<main>
+<main id="app">
   <section class="card" id="stepCrop">
     <h2><span class="num">1</span> Pick your crop</h2>
     <div class="crops" id="crops" role="radiogroup" aria-label="Crop">
-      <button class="crop" data-crop="rice" role="radio"><svg class="ico"><use href="#i-rice"/></svg><span>Rice</span></button>
-      <button class="crop" data-crop="wheat" role="radio"><svg class="ico"><use href="#i-wheat"/></svg><span>Wheat</span></button>
-      <button class="crop" data-crop="maize" role="radio"><svg class="ico"><use href="#i-maize"/></svg><span>Maize</span></button>
-      <button class="crop" data-crop="potato" role="radio"><svg class="ico"><use href="#i-potato"/></svg><span>Potato</span></button>
-      <button class="crop" data-crop="mustard" role="radio"><svg class="ico"><use href="#i-mustard"/></svg><span>Mustard</span></button>
-      <button class="crop" data-crop="other" role="radio"><svg class="ico"><use href="#i-plant"/></svg><span>Other</span></button>
+      <button class="crop" data-crop="rice" role="radio"><span class="plate" style="background:#dcfce7"><svg class="ico"><use href="#i-rice"/></svg></span><span>Rice</span></button>
+      <button class="crop" data-crop="wheat" role="radio"><span class="plate" style="background:#fef3c7"><svg class="ico"><use href="#i-wheat"/></svg></span><span>Wheat</span></button>
+      <button class="crop" data-crop="maize" role="radio"><span class="plate" style="background:#fde68a"><svg class="ico"><use href="#i-maize"/></svg></span><span>Maize</span></button>
+      <button class="crop" data-crop="potato" role="radio"><span class="plate" style="background:#fde4cf"><svg class="ico"><use href="#i-potato"/></svg></span><span>Potato</span></button>
+      <button class="crop" data-crop="mustard" role="radio"><span class="plate" style="background:#fef9c3"><svg class="ico"><use href="#i-mustard"/></svg></span><span>Mustard</span></button>
+      <button class="crop" data-crop="other" role="radio"><span class="plate" style="background:#e0f2fe"><svg class="ico"><use href="#i-plant"/></svg></span><span>Other</span></button>
     </div>
   </section>
 
   <section class="card" id="stepPhoto">
     <h2><span class="num">2</span> Take a photo</h2>
     <label class="photo-btn" for="photoInput">
-      <img id="preview" alt="Your crop photo" hidden>
+      <img id="preview" alt="Photo of your crop leaf" hidden>
       <svg class="ico" id="cameraIcon"><use href="#i-camera"/></svg>
       <span id="photoLabel">Open camera</span>
     </label>
@@ -65,9 +97,10 @@
     <p class="hint">Hold close. Use daylight. Show one sick leaf.</p>
   </section>
 
+  <p class="step3"><span class="num">3</span> Then press the button</p>
   <button id="checkBtn" class="primary" disabled>
     <svg class="ico"><use href="#i-check"/></svg>
-    <span>3. Check my crop</span>
+    <span>Check my crop</span>
   </button>
   <div id="busy" class="busy" hidden><div class="bar"></div><span id="busyText">Checking your crop...</span></div>
 
@@ -79,9 +112,22 @@
     <h2><svg class="ico sm"><use href="#i-history"/></svg> Past checks</h2>
     <ul id="history" class="history"></ul>
   </section>
+
+<section class="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">About CropCare Bihar</h2>
+  <p>Many farmers in Bihar lose crops to pests and disease because they cannot tell what is wrong in time. Expert help is far away.</p>
+  <p>CropCare Bihar is a free web app. You pick your crop and take one photo of a sick leaf. An AI plant doctor tells you the problem, how serious it is, and what to do.</p>
+  <h3>How it works</h3>
+  <ol>
+    <li>Pick your crop: rice, wheat, maize, potato, mustard or other.</li>
+    <li>Take a photo of one sick leaf in daylight.</li>
+    <li>Get simple steps, a cheap natural option, a medicine option with a safety tip, and a tip for next season.</li>
+  </ol>
+  <p>It works on basic phones and weak networks. Photos are made small on the phone. If the internet drops, the photo waits and is sent later. Saved advice for common crop problems works offline.</p>
+</section>
 </main>
 
-<footer>Made by KREATION</footer>
+<footer role="contentinfo">Made by KREATION</footer>
 <script type="module" src="/js/app.js"></script>
 </body>
 </html>
