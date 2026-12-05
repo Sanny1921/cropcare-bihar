@@ -42,10 +42,10 @@ h2 { font-size: 1.2rem; color: var(--leaf); margin-bottom: 14px; display: flex; 
 
 .level { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; font-size: 1.4rem; color: #fff; }
 .level .ico { width: 48px; height: 48px; }
-.level.good { background: #16a34a; }
-.level.low { background: #ca8a04; }
-.level.mid { background: #ea580c; }
-.level.bad { background: #dc2626; }
+.level.good { background: #15803d; }
+.level.low { background: #a16207; }
+.level.mid { background: #c2410c; }
+.level.bad { background: #b91c1c; }
 .diag { display: flex; gap: 14px; align-items: center; margin: 16px 0 6px; }
 .diag img { width: 96px; height: 96px; border-radius: 16px; object-fit: cover; flex: none; border: 3px solid var(--line); }
 .title { margin: 0 0 4px; font-size: 1.4rem; color: var(--ink); line-height: 1.15; }
@@ -55,7 +55,7 @@ h2 { font-size: 1.2rem; color: var(--leaf); margin-bottom: 14px; display: flex; 
 .sub { margin: 18px 0 10px; font-size: 1.15rem; color: var(--leaf); }
 .steps { list-style: none; }
 .steps li { display: flex; gap: 14px; align-items: center; padding: 14px; margin-bottom: 10px; background: #f0fdf4; border-radius: 16px; font-size: 1.1rem; font-weight: 700; }
-.steps .num { width: 40px; height: 40px; font-size: 1.2rem; background: var(--green); }
+.steps .num { width: 40px; height: 40px; font-size: 1.2rem; background: #15803d; }
 .info { display: flex; gap: 14px; align-items: center; padding: 14px; margin-top: 12px; border-radius: 16px; }
 .info h3 { font-size: 1.05rem; margin-bottom: 2px; }
 .info p { font-size: 1rem; }
@@ -91,4 +91,13 @@ footer { text-align: center; font-size: .9rem; color: var(--muted); padding: 4px
 .lang-box h2 { justify-content: center; margin-bottom: 4px; }
 .lang-hi { color: var(--leaf); font-weight: 800; font-size: 1.2rem; margin-bottom: 18px; }
 .lang-box .primary { margin-bottom: 12px; font-size: 1.4rem; }
-.lang-box .primary.alt { background: var(--green); color: #fff; box-shadow: 0 4px 0 #0f7a35; }
+.lang-box .primary.alt { background: #15803d; color: #fff; box-shadow: 0 4px 0 #0f5f2b; }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 30; padding: 12px 16px; background: #fff; color: var(--leaf); font-weight: 800; border-radius: 10px; }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 4px solid #1d4ed8; outline-offset: 3px; }
+.hero :focus-visible { outline-color: #fff; }
+.noscript { padding: 16px; text-align: center; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+}
