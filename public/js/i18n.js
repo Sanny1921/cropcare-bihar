@@ -43,6 +43,10 @@ export const STRINGS = {
     how2: 'Take a photo of one sick leaf in daylight.',
     how3: 'Get simple steps, a cheap natural option, a medicine option with a safety tip, and a tip for next season.',
     about3: 'It works on basic phones and weak networks. Photos are made small on the phone. If the internet drops, the photo waits and is sent later. Saved advice for common crop problems works offline.',
+    lowConf: 'Not sure. Ask KVK before spraying.',
+    disclaimer: 'AI guidance only. Check with KVK before spraying.',
+    altCrop: 'Your crop',
+    altPreview: 'Photo of your crop leaf',
     langTitle: 'Choose your language'
   },
   hi: {
@@ -86,6 +90,10 @@ export const STRINGS = {
     how2: 'दिन की रोशनी में एक बीमार पत्ते की फोटो लें।',
     how3: 'आसान कदम, सस्ता देसी उपाय, सुरक्षित दवा की सलाह और अगले मौसम की सीख पाएं।',
     about3: 'यह साधारण फोन और कमजोर नेटवर्क पर चलता है। फोटो फोन पर ही छोटी हो जाती है। इंटरनेट टूटे तो फोटो बाद में भेजी जाती है। आम फसल समस्याओं की सेव की हुई सलाह बिना इंटरनेट भी चलती है।',
+    lowConf: 'पक्का नहीं है। छिड़काव से पहले KVK से पूछें।',
+    disclaimer: 'यह केवल AI की सलाह है। छिड़काव से पहले KVK से पूछें।',
+    altCrop: 'आपकी फसल',
+    altPreview: 'आपके फसल के पत्ते की फोटो',
     langTitle: 'अपनी भाषा चुनें'
   }
 };
@@ -104,5 +112,6 @@ export function setLang(lang) {
 // Fills every element marked with data-i18n.
 export function applyStatic() {
   document.querySelectorAll('[data-i18n]').forEach((node) => { node.textContent = t(node.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-alt]').forEach((node) => { node.alt = t(node.dataset.i18nAlt); });
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
 }
