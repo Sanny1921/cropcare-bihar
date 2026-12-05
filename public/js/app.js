@@ -26,6 +26,7 @@ function showResult(r, thumb) {
   el.result.focus({ preventScroll: true });
   $('againBtn')?.addEventListener('click', reset);
   $('listenBtn')?.addEventListener('click', () => {
+    if (!('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
     const speech = new SpeechSynthesisUtterance(speakText(r));
     speech.lang = speechLang();
@@ -161,6 +162,7 @@ paintNetwork();
 document.documentElement.lang = getLang();
 refreshLanguage();
 $('langGate').hidden = hasChoice();
+if (!hasChoice()) document.querySelector('[data-pick="en"]').focus();
 if ('serviceWorker' in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) location.reload(); });
