@@ -52,7 +52,8 @@ function readBody(req, cb) {
 }
 
 function visitorId(req) {
-  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  // The host proxy appends the real client address last; earlier entries can be faked.
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
   return forwarded || req.socket.remoteAddress || 'unknown';
 }
 
@@ -104,7 +105,10 @@ function createApp({ diagnose = gemini.diagnose, isConfigured = gemini.isConfigu
 }
 
 if (require.main === module) {
-  createApp().listen(process.env.PORT || 3000);
+  const server = createApp();
+  server.requestTimeout = 30000;
+  server.headersTimeout = 10000;
+  server.listen(process.env.PORT || 3000);
 }
 
 module.exports = { createApp };
