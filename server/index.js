@@ -24,6 +24,8 @@ const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.webmanifest', '.svg', '.
 const SECURITY_HEADERS = {
   'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(self), microphone=(), geolocation=()',
   'Cross-Origin-Opener-Policy': 'same-origin'
@@ -38,13 +40,15 @@ function sendJson(res, code, obj) {
 
 function readBody(req, cb) {
   let size = 0;
+  let done = false;
+  const finish = (err, buffer) => { if (!done) { done = true; cb(err, buffer); } };
   const chunks = [];
   req.on('data', (chunk) => {
     size += chunk.length;
-    if (size > MAX_BODY) { req.destroy(); cb(new Error('too_large')); } else chunks.push(chunk);
+    if (size > MAX_BODY) { req.destroy(); finish(new Error('too_large')); } else chunks.push(chunk);
   });
-  req.on('end', () => cb(null, Buffer.concat(chunks)));
-  req.on('error', cb);
+  req.on('end', () => finish(null, Buffer.concat(chunks)));
+  req.on('error', finish);
 }
 
 function visitorId(req) {
@@ -52,7 +56,7 @@ function visitorId(req) {
   return forwarded || req.socket.remoteAddress || 'unknown';
 }
 
-function serveStatic(req, url, res) {
+function serveStatic(req, url, res, headOnly = false) {
   let rel;
   try { rel = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname); } catch { rel = ''; }
   const file = path.normalize(path.join(PUBLIC_DIR, rel));
@@ -61,6 +65,7 @@ function serveStatic(req, url, res) {
     if (err) { res.writeHead(404, SECURITY_HEADERS); return res.end('not found'); }
     const ext = path.extname(file);
     const headers = { ...SECURITY_HEADERS, 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding' };
+    if (headOnly) { res.writeHead(200, headers); return res.end(); }
     if (COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
       headers['Content-Encoding'] = 'gzip';
       res.writeHead(200, headers);
@@ -94,7 +99,7 @@ function createApp({ diagnose = gemini.diagnose, isConfigured = gemini.isConfigu
     }
 
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, SECURITY_HEADERS); return res.end(); }
-    serveStatic(req, url, res);
+    serveStatic(req, url, res, req.method === 'HEAD');
   });
 }
 
