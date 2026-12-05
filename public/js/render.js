@@ -15,8 +15,9 @@ function infoCard(kind, iconId, title, text) {
 
 export function resultHtml(r, thumb) {
   if (r.status === 'not_a_crop') {
-    return `<div class="level mid">${icon('alert')}<strong>This is not a crop photo</strong></div>
-      <p class="lead">Take a new photo of one sick leaf.</p>`;
+    return `<div class="level mid">${icon('alert')}<strong>Not a crop photo</strong></div>
+      <p class="lead">This does not look like a crop photo. Please take a clear photo of a leaf.</p>
+      <button class="ghost" id="againBtn">${icon('redo')}<span>Try again</span></button>`;
   }
   const level = r.status === 'healthy' ? LEVELS.healthy : LEVELS[r.severity] || LEVELS.medium;
   const steps = (r.actions_now || []).map((a, i) => `<li><span class="num">${i + 1}</span><span>${esc(a)}</span></li>`).join('');
