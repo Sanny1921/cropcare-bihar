@@ -1,4 +1,4 @@
-import { requestDiagnosis, compressPhoto } from './api.js';
+import { requestDiagnosis, compressPhoto, originalPhoto } from './api.js';
 import { adviceFor } from './advice.js';
 import { addHistory, getHistory, getQueue, setQueue } from './storage.js';
 import { t, getLang, setLang, hasChoice, speechLang, applyStatic } from './i18n.js';
@@ -67,8 +67,12 @@ el.photoInput.addEventListener('change', async () => {
   try {
     state.photo = await compressPhoto(file);
   } catch {
-    el.photoLabel.textContent = t('photoFail');
-    return;
+    try {
+      state.photo = await originalPhoto(file);
+    } catch {
+      el.photoLabel.textContent = t('photoFail');
+      return;
+    }
   }
   el.preview.src = state.photo.thumb;
   el.preview.hidden = false;
