@@ -47,3 +47,10 @@ test('bad values are cleaned', () => {
 test('text that is not JSON throws', () => {
   assert.throws(() => normalizeReply('sorry, I cannot help'));
 });
+
+test('keeps the crop the AI actually saw, and ignores unknown values', () => {
+  const base = { is_crop_photo: true, plant_part_visible: true, status: 'issue' };
+  assert.equal(normalizeReply(JSON.stringify({ ...base, detected_crop: 'wheat' })).detected_crop, 'wheat');
+  assert.equal(normalizeReply(JSON.stringify({ ...base, detected_crop: 'banana' })).detected_crop, 'unknown');
+  assert.equal(normalizeReply(JSON.stringify(base)).detected_crop, 'unknown');
+});
