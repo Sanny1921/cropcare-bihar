@@ -81,3 +81,14 @@ footer { text-align: center; font-size: .9rem; color: var(--muted); padding: 4px
 .about p { font-size: .98rem; margin-bottom: 8px; color: var(--muted); }
 .about ol { padding-left: 22px; font-size: .98rem; color: var(--muted); }
 .about li { margin-bottom: 4px; }
+
+.lang-switch { position: relative; z-index: 2; display: inline-flex; margin-bottom: 14px; background: rgba(255,255,255,.16); border-radius: 999px; padding: 4px; }
+.lang-switch button { min-width: 84px; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 800; color: #fff; background: transparent; border: 0; border-radius: 999px; cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { background: #fff; color: var(--leaf); }
+.lang-gate { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--leaf); }
+.lang-gate[hidden] { display: none; }
+.lang-box { width: 100%; max-width: 380px; background: #fff; border-radius: 24px; padding: 26px 20px; text-align: center; }
+.lang-box h2 { justify-content: center; margin-bottom: 4px; }
+.lang-hi { color: var(--leaf); font-weight: 800; font-size: 1.2rem; margin-bottom: 18px; }
+.lang-box .primary { margin-bottom: 12px; font-size: 1.4rem; }
+.lang-box .primary.alt { background: var(--green); color: #fff; box-shadow: 0 4px 0 #0f7a35; }
