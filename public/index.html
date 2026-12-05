@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CropCare Bihar - Crop Health Check</title>
+<meta name="description" content="Take a photo of your crop. Get simple advice on pests and disease.">
+<meta name="theme-color" content="#1b5e20">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20Z"/><path d="M12 10v5M12 18h.01"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 22c7-3 9-9 9-20C10 2 4 8 4 14a8 8 0 0 0 8 8Z"/><path d="M5 21c3-6 6-9 11-12"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-expert" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-rice" viewBox="0 0 24 24"><path d="M12 22V9"/><path d="M12 9c0-3 2-5 6-5 0 3-2 5-6 5Z"/><path d="M12 13c0-3-2-5-6-5 0 3 2 5 6 5Z"/><path d="M12 17c0-3 2-5 6-5 0 3-2 5-6 5Z"/></symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 22V8"/><path d="M12 8c-2-1-2-4 0-6 2 2 2 5 0 6Z"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Z"/><path d="M12 14c3 0 5-2 5-5-3 0-5 2-5 5Z"/><path d="M12 19c-3 0-5-2-5-5M12 19c3 0 5-2 5-5"/></symbol>
+    <symbol id="i-maize" viewBox="0 0 24 24"><path d="M12 3c3 0 5 4 5 9s-2 8-5 8-5-3-5-8 2-9 5-9Z"/><path d="M10 7h4M9 11h6M9 15h6"/><path d="M7 21c0-3 2-5 5-5s5 2 5 5"/></symbol>
+    <symbol id="i-potato" viewBox="0 0 24 24"><path d="M5 12c0-4 4-7 8-7s7 3 6 8-5 7-9 6-5-3-5-7Z"/><path d="M9 10h.01M14 9h.01M12 14h.01M16 13h.01"/></symbol>
+    <symbol id="i-mustard" viewBox="0 0 24 24"><path d="M12 22V11"/><circle cx="12" cy="6" r="2"/><circle cx="7" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 17c-3 0-4-2-4-3M12 17c3 0 4-2 4-3"/></symbol>
+    <symbol id="i-plant" viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12c0-4-3-7-8-7 0 4 3 7 8 7Z"/><path d="M12 15c0-3 2-5 7-5 0 3-2 5-7 5Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <svg class="ico logo"><use href="#i-plant"/></svg>
+  <div>
+    <h1>CropCare Bihar</h1>
+    <p>Check your crop with one photo</p>
+  </div>
+</header>
+<div id="netStatus" class="net-status" hidden>No internet. Saved advice works.</div>
+
+<main>
+  <section class="card" id="stepCrop">
+    <h2><span class="num">1</span> Pick your crop</h2>
+    <div class="crops" id="crops" role="radiogroup" aria-label="Crop">
+      <button class="crop" data-crop="rice" role="radio"><svg class="ico"><use href="#i-rice"/></svg><span>Rice</span></button>
+      <button class="crop" data-crop="wheat" role="radio"><svg class="ico"><use href="#i-wheat"/></svg><span>Wheat</span></button>
+      <button class="crop" data-crop="maize" role="radio"><svg class="ico"><use href="#i-maize"/></svg><span>Maize</span></button>
+      <button class="crop" data-crop="potato" role="radio"><svg class="ico"><use href="#i-potato"/></svg><span>Potato</span></button>
+      <button class="crop" data-crop="mustard" role="radio"><svg class="ico"><use href="#i-mustard"/></svg><span>Mustard</span></button>
+      <button class="crop" data-crop="other" role="radio"><svg class="ico"><use href="#i-plant"/></svg><span>Other</span></button>
+    </div>
+  </section>
+
+  <section class="card" id="stepPhoto">
+    <h2><span class="num">2</span> Take a photo</h2>
+    <label class="photo-btn" for="photoInput">
+      <img id="preview" alt="Your crop photo" hidden>
+      <svg class="ico" id="cameraIcon"><use href="#i-camera"/></svg>
+      <span id="photoLabel">Open camera</span>
+    </label>
+    <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+    <p class="hint">Hold close. Use daylight. Show one sick leaf.</p>
+  </section>
+
+  <button id="checkBtn" class="primary" disabled>
+    <svg class="ico"><use href="#i-check"/></svg>
+    <span>3. Check my crop</span>
+  </button>
+  <div id="busy" class="busy" hidden><div class="bar"></div><span id="busyText">Checking your crop...</span></div>
+
+  <section class="card" id="result" hidden></section>
+
+  <section class="card" id="offline" hidden></section>
+
+  <section class="card" id="historyCard" hidden>
+    <h2><svg class="ico sm"><use href="#i-history"/></svg> Past checks</h2>
+    <ul id="history" class="history"></ul>
+  </section>
+</main>
+
+<footer>Made by KREATION</footer>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
