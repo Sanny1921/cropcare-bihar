@@ -1,3 +1,4 @@
+// Screen logic: wires the page elements to the photo, diagnosis and history steps.
 import { requestDiagnosis, compressPhoto, originalPhoto } from './api.js';
 import { adviceFor } from './advice.js';
 import { addHistory, getHistory, getQueue, setQueue } from './storage.js';
@@ -128,18 +129,22 @@ el.history.addEventListener('click', (e) => {
   if (entry) showResult(entry.result, entry.thumb, entry.crop);
 });
 
+// Sends photos that waited offline, one at a time. Stops at the first failure
+// and puts that photo back. The queue holds at most 3, so this loop is bounded.
 async function sendQueued() {
-  const [item, ...rest] = getQueue();
-  if (!item) return;
-  setQueue(rest);
-  try {
-    const result = await requestDiagnosis(item.image, item.crop, getLang());
-    addHistory({ when: item.when, crop: item.crop, thumb: item.thumb, result });
-    paintHistory();
-    showResult(result, item.thumb, item.crop);
-    sendQueued();
-  } catch {
-    setQueue([item, ...getQueue()]);
+  for (let sent = 0; sent < 3; sent += 1) {
+    const [item, ...rest] = getQueue();
+    if (!item) return;
+    setQueue(rest);
+    try {
+      const result = await requestDiagnosis(item.image, item.crop, getLang());
+      addHistory({ when: item.when, crop: item.crop, thumb: item.thumb, result });
+      paintHistory();
+      showResult(result, item.thumb, item.crop);
+    } catch {
+      setQueue([item, ...getQueue()]);
+      return;
+    }
   }
 }
 
