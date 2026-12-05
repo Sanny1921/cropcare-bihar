@@ -1,7 +1,7 @@
 import { requestDiagnosis, compressPhoto } from './api.js';
 import { adviceFor } from './advice.js';
 import { addHistory, getHistory, getQueue, setQueue } from './storage.js';
-import { resultHtml, offlineHtml, historyHtml, speakText } from './render.js';
+import { resultHtml, errorHtml, offlineHtml, historyHtml, speakText } from './render.js';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -85,9 +85,13 @@ el.checkBtn.addEventListener('click', async () => {
     paintHistory();
     showResult(result, photo.thumb);
   } catch {
-    const queued = !navigator.onLine;
-    if (queued) setQueue([...getQueue(), { when: Date.now(), crop, ...photo }]);
-    el.offline.innerHTML = offlineHtml(adviceFor(crop), queued);
+    if (navigator.onLine) {
+      el.offline.innerHTML = errorHtml();
+      $('retryBtn').addEventListener('click', () => el.checkBtn.click());
+    } else {
+      setQueue([...getQueue(), { when: Date.now(), crop, ...photo }]);
+      el.offline.innerHTML = offlineHtml(adviceFor(crop));
+    }
     el.offline.hidden = false;
     el.offline.scrollIntoView({ behavior: 'smooth' });
   } finally {
