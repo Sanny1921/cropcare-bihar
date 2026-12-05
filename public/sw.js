@@ -1,5 +1,5 @@
-// Caches the app so it opens without internet. API calls always use the network.
-const CACHE = 'ccb-v3';
+// Keeps the app available without internet. API calls always use the network.
+const CACHE = 'ccb-v4';
 const SHELL = ['/', '/css/styles.css', '/js/app.js', '/js/api.js', '/js/advice.js', '/js/render.js', '/js/storage.js', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -12,9 +12,16 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 
+// Network first, so a new version always wins. The cache is only for no internet.
 self.addEventListener('fetch', (e) => {
-  if (new URL(e.request.url).pathname.startsWith('/api/')) return;
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.pathname.startsWith('/api/')) return;
   e.respondWith(
-    caches.match(e.request).then((hit) => hit || fetch(e.request).catch(() => caches.match('/')))
+    fetch(e.request, { cache: 'no-cache' })
+      .then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+        return res;
+      })
+      .catch(() => caches.match(e.request).then((hit) => hit || caches.match('/')))
   );
 });
