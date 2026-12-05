@@ -6,6 +6,7 @@ const TIMEOUT_MS = 25000;
 const PROMPT = `You are a plant doctor for farmers in Bihar, India.
 Look at the crop photo. Reply with ONLY a JSON object, no markdown:
 {
+  "is_crop_photo": true or false,
   "status": "healthy" | "issue" | "not_a_crop",
   "issue_name": "short name of the pest, disease or deficiency, or empty",
   "issue_type": "pest" | "disease" | "nutrient" | "weather" | "none",
@@ -18,6 +19,7 @@ Look at the crop photo. Reply with ONLY a JSON object, no markdown:
   "prevention": "one short tip for next season",
   "see_expert": true or false
 }
+Set is_crop_photo to true ONLY if the photo clearly shows a crop plant, a plant leaf, grain or a crop field. For a person, selfie, animal, object, screenshot, drawing, food, building, sky, or a photo too blurry or dark to judge, set is_crop_photo to false and status to not_a_crop. Never guess a diagnosis for a non-crop photo.
 Rules: very simple English. Every sentence has at most 10 words. No hard words. If the photo is not a plant, use status not_a_crop.`;
 
 function isConfigured() {
@@ -44,7 +46,9 @@ async function diagnose(imageB64, crop) {
       if (!res.ok) { lastError = `gemini_${res.status}`; continue; }
       const data = await res.json();
       const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      return JSON.parse(text.replace(/```json|```/g, '').trim());
+      const result = JSON.parse(text.replace(/```json|```/g, '').trim());
+      if (result.is_crop_photo !== true || result.status === 'not_a_crop') return { status: 'not_a_crop' };
+      return result;
     } catch (err) {
       lastError = String(err.message || err);
     }
