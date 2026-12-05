@@ -29,7 +29,7 @@ function isConfigured() {
   return Boolean(KEY);
 }
 
-async function diagnose(imageB64, crop, lang) {
+async function diagnose(imageB64, crop, lang, { key = KEY, fetchFn = fetch } = {}) {
   const language = lang === 'hi'
     ? 'Write all text values in simple everyday Hindi (Devanagari script), the way a village farmer in Bihar speaks. Keep the JSON keys and the status, issue_type and severity values in English.'
     : 'Write all text values in very simple English.';
@@ -38,20 +38,21 @@ async function diagnose(imageB64, crop, lang) {
       { text: `${PROMPT}\n${language}\nCrop the farmer chose: ${crop || 'not given'}. Place: Bihar, India.` },
       { inline_data: { mime_type: 'image/jpeg', data: imageB64 } }
     ] }],
-    generationConfig: { temperature: 0.2, maxOutputTokens: 800 }
+    generationConfig: { temperature: 0.2, maxOutputTokens: 1500 }
   };
   let lastError = 'no_model';
   for (const model of MODELS) {
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      const res = await fetchFn(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(TIMEOUT_MS)
       });
       if (!res.ok) { lastError = `gemini_${res.status}`; continue; }
       const data = await res.json();
-      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const parts = data.candidates?.[0]?.content?.parts || [];
+      const text = parts.map((p) => p.text || '').join('');
       return normalizeReply(text);
     } catch (err) {
       lastError = String(err.message || err);
