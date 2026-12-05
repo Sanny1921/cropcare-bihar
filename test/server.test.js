@@ -104,3 +104,11 @@ test('GET on the API is not allowed', async () => {
     assert.equal((await fetch(base + '/api/diagnose')).status, 405);
   });
 });
+
+test('a faked first x-forwarded-for entry does not dodge the limit', async () => {
+  await withServer({ ...ok, limiter: createLimiter({ max: 1, windowMs: 60000 }) }, async (base) => {
+    const send = (fake) => fetch(base + '/api/diagnose', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': fake + ', 9.9.9.9' }, body: JSON.stringify({ image: jpeg }) });
+    assert.equal((await send('1.1.1.1')).status, 200);
+    assert.equal((await send('2.2.2.2')).status, 429);
+  });
+});
