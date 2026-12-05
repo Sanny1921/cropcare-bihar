@@ -32,10 +32,16 @@ export function resultHtml(r, thumb) {
     <button class="ghost" id="againBtn">${icon('redo')}<span>Check another plant</span></button>`;
 }
 
-export function offlineHtml(advice, queued) {
+export function errorHtml() {
+  return `<div class="level mid">${icon('alert')}<strong>Something went wrong</strong></div>
+    <p class="lead">Please try again.</p>
+    <button class="ghost" id="retryBtn">${icon('redo')}<span>Try again</span></button>`;
+}
+
+export function offlineHtml(advice) {
   const items = advice.map((a) => `<div class="info organic"><span class="plate">${icon('leaf')}</span><div><h3>${esc(a.name)}</h3><p>${esc(a.signs)}</p><p><b>Do:</b> ${esc(a.action)}</p></div></div>`).join('');
-  return `<h2 class="title">${queued ? 'No internet' : 'Try again soon'}</h2>
-    <p class="lead">${queued ? 'Your photo will be checked when internet returns.' : 'The plant doctor is busy.'} Saved advice for your crop:</p>${items}`;
+  return `<h2 class="title">No internet</h2>
+    <p class="lead">Your photo will be checked when internet returns. Saved advice for your crop:</p>${items}`;
 }
 
 export function historyHtml(list) {
