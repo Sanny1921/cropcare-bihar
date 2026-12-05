@@ -27,10 +27,13 @@ function isConfigured() {
   return Boolean(KEY);
 }
 
-async function diagnose(imageB64, crop) {
+async function diagnose(imageB64, crop, lang) {
+  const language = lang === 'hi'
+    ? 'Write all text values in simple everyday Hindi (Devanagari script), the way a village farmer in Bihar speaks. Keep the JSON keys and the status, issue_type and severity values in English.'
+    : 'Write all text values in very simple English.';
   const body = {
     contents: [{ parts: [
-      { text: `${PROMPT}\nCrop the farmer chose: ${crop || 'not given'}. Place: Bihar, India.` },
+      { text: `${PROMPT}\n${language}\nCrop the farmer chose: ${crop || 'not given'}. Place: Bihar, India.` },
       { inline_data: { mime_type: 'image/jpeg', data: imageB64 } }
     ] }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 800 }
