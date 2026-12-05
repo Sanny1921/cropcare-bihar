@@ -15,7 +15,14 @@ function infoCard(kind, iconId, title, text) {
   return text ? `<div class="info ${kind}"><span class="plate">${icon(iconId)}</span><div><h3>${title}</h3><p>${esc(text)}</p></div></div>` : '';
 }
 
-export function resultHtml(r, thumb) {
+function mismatchHtml(r, chosen) {
+  const main = ['rice', 'wheat', 'maize', 'potato', 'mustard'];
+  if (!main.includes(chosen) || !main.includes(r.detected_crop) || r.detected_crop === chosen) return '';
+  const text = t('cropMismatch').replace('{seen}', t('crop_' + r.detected_crop)).replace('{chosen}', t('crop_' + chosen));
+  return `<div class="expert mismatch">${icon('alert')}<p>${esc(text)}</p></div>`;
+}
+
+export function resultHtml(r, thumb, chosen = '') {
   if (r.status === 'no_leaf') {
     return `<div class="level mid">${icon('alert')}<strong>${t('noLeafTitle')}</strong></div>
       <p class="lead">${t('noLeafText')}</p>
@@ -29,6 +36,7 @@ export function resultHtml(r, thumb) {
   const level = r.status === 'healthy' ? LEVELS.healthy : LEVELS[r.severity] || LEVELS.medium;
   const steps = (r.actions_now || []).map((a, i) => `<li><span class="num">${i + 1}</span><span>${esc(a)}</span></li>`).join('');
   return `
+    ${mismatchHtml(r, chosen)}
     <div class="level ${level.cls}">${icon(level.icon)}<strong>${t(level.word)}</strong></div>
     <div class="diag">${thumb ? `<img src="${esc(thumb)}" alt="${t('altCrop')}">` : ''}<div>${r.issue_name ? `<h2 class="title">${esc(r.issue_name)}</h2>` : ''}<p class="lead">${esc(r.summary)}</p></div></div>
     <button class="listen" id="listenBtn">${icon('speaker')}<span>${t('listen')}</span></button>
