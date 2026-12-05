@@ -6,8 +6,10 @@ import { resultHtml, errorHtml, offlineHtml, historyHtml, speakText } from './re
 
 const $ = (id) => document.getElementById(id);
 const el = {
-  crops: $('crops'), photoInput: $('photoInput'), preview: $('preview'), cameraIcon: $('cameraIcon'),
-  photoLabel: $('photoLabel'), checkBtn: $('checkBtn'), busy: $('busy'), result: $('result'),
+  crops: $('crops'), photoOpts: $('photoOpts'), previewBox: $('previewBox'), preview: $('preview'),
+  changePhotoBtn: $('changePhotoBtn'), photoMsg: $('photoMsg'),
+  photoInputCamera: $('photoInputCamera'), photoInputGallery: $('photoInputGallery'),
+  checkBtn: $('checkBtn'), busy: $('busy'), result: $('result'),
   offline: $('offline'), historyCard: $('historyCard'), history: $('history'), net: $('netStatus')
 };
 const state = { crop: '', photo: null };
@@ -31,14 +33,19 @@ function showResult(r, thumb) {
   });
 }
 
-function reset() {
+function resetPhoto() {
   state.photo = null;
+  el.previewBox.hidden = true;
+  el.photoOpts.hidden = false;
+  el.photoMsg.hidden = true;
+  el.photoInputCamera.value = '';
+  el.photoInputGallery.value = '';
+}
+
+function reset() {
+  resetPhoto();
   el.result.hidden = true;
   el.offline.hidden = true;
-  el.preview.hidden = true;
-  el.cameraIcon.style.display = '';
-  el.photoLabel.textContent = t('openCamera');
-  el.photoInput.value = '';
   refreshButton();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -61,25 +68,31 @@ el.crops.addEventListener('click', (e) => {
   refreshButton();
 });
 
-el.photoInput.addEventListener('change', async () => {
-  const file = el.photoInput.files[0];
+async function onPick(input) {
+  const file = input.files[0];
   if (!file) return;
+  el.photoMsg.hidden = true;
   try {
     state.photo = await compressPhoto(file);
   } catch {
     try {
       state.photo = await originalPhoto(file);
     } catch {
-      el.photoLabel.textContent = t('photoFail');
+      input.value = '';
+      el.photoMsg.textContent = t('photoFail');
+      el.photoMsg.hidden = false;
       return;
     }
   }
   el.preview.src = state.photo.thumb;
-  el.preview.hidden = false;
-  el.cameraIcon.style.display = 'none';
-  el.photoLabel.textContent = t('changePhoto');
+  el.photoOpts.hidden = true;
+  el.previewBox.hidden = false;
   refreshButton();
-});
+}
+
+el.photoInputCamera.addEventListener('change', () => onPick(el.photoInputCamera));
+el.photoInputGallery.addEventListener('change', () => onPick(el.photoInputGallery));
+el.changePhotoBtn.addEventListener('click', () => { resetPhoto(); refreshButton(); });
 
 el.checkBtn.addEventListener('click', async () => {
   const { photo, crop } = state;
@@ -131,7 +144,7 @@ async function sendQueued() {
 
 function refreshLanguage() {
   applyStatic();
-  if (state.photo) el.photoLabel.textContent = t('changePhoto');
+  if (!el.photoMsg.hidden) el.photoMsg.textContent = t('photoFail');
   paintHistory();
 }
 
