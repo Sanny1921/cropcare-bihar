@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cropcare-bihar-fra.onrender.com/sitemap.xml
