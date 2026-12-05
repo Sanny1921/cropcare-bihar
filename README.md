@@ -22,7 +22,7 @@ During the growing season a farmer sees something wrong on a leaf and has to gue
    - `is_crop_photo`: false for selfies, objects, screenshots, blurry or dark photos. The app then shows "This does not look like a crop photo".
    - `plant_part_visible`: false when only a bulb, grain or vegetable is shown with no leaf or plant. The app then asks for a close photo of a leaf.
 5. The server cleans the reply (allowed values only, limited length, at most 3 steps) and sends it to the app.
-6. The app shows a severity banner (colour, icon and word), the problem name with the photo, 3 numbered steps, and advice cards. A Listen button reads the advice aloud in the chosen language. A KVK alert shows when the case is serious.
+6. If the photo shows a different crop than the one picked (for example wheat while Rice is selected), the app says so and the advice is for the crop in the photo. The app shows a severity banner (colour, icon and word), the problem name with the photo, 3 numbered steps, and advice cards. A Listen button reads the advice aloud in the chosen language. A KVK alert shows when the case is serious.
 7. If the network is down, the photo waits on the phone and is sent when internet returns, and saved advice for common problems shows meanwhile. If the AI fails while online, the farmer only sees "Something went wrong. Please try again." with a button. No codes or technical text are ever shown.
 
 ## How it works
@@ -74,7 +74,7 @@ Phone (PWA)  --photo + crop + language-->  Node server  --one call-->  Gemini
 npm test
 ```
 
-Uses the built-in Node test runner (no extra packages). 32 tests cover request validation, the AI reply cleaning (including the not-a-crop and no-leaf rules), the rate limiter (including spoofed headers and eviction), the Gemini call (multi-part reply, model fallback), and the HTTP server (security headers, gzip, HEAD, path traversal, bad input, AI failure, rate limit).
+Uses the built-in Node test runner (no extra packages). 33 tests cover request validation, the AI reply cleaning (including the not-a-crop and no-leaf rules), the rate limiter (including spoofed headers and eviction), the Gemini call (multi-part reply, model fallback), and the HTTP server (security headers, gzip, HEAD, path traversal, bad input, AI failure, rate limit).
 
 ## Structure
 
