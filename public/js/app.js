@@ -21,6 +21,7 @@ function showResult(r, thumb) {
   el.result.innerHTML = resultHtml(r, thumb);
   el.result.hidden = false;
   el.result.scrollIntoView({ behavior: 'smooth' });
+  el.result.focus({ preventScroll: true });
   $('againBtn')?.addEventListener('click', reset);
   $('listenBtn')?.addEventListener('click', () => {
     speechSynthesis.cancel();
