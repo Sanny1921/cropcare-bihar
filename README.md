@@ -27,6 +27,7 @@ public/js/api.js       Photo shrinking and the diagnose request
 public/js/render.js    Result screens
 public/js/storage.js   Past checks and the offline queue
 public/js/advice.js    Offline advice for common problems
+public/robots.txt, sitemap.xml   Search engine files
 ```
 
 ## Run
@@ -41,3 +42,11 @@ No dependencies. Needs Node 18 or newer.
 ## Disclaimer
 
 This is guidance, not a guarantee. For serious cases the app tells the farmer to meet the local KVK officer.
+
+## Live app
+
+https://cropcare-bihar-fra.onrender.com (free host, may take about 30 seconds to wake up)
+
+## Design
+
+See [design.md](design.md) for the visual language and the farmer-friendly patterns.
