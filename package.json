@@ -1,0 +1,8 @@
+{
+  "name": "cropcare-bihar",
+  "version": "1.0.0",
+  "description": "AI crop health checkup for Bihar farmers - PromptWars x Quad Patna hackathon",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
