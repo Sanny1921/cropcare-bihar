@@ -1,0 +1,49 @@
+// Builds the result screens. All farmer text is escaped before it is shown.
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (id, cls = '') => `<svg class="ico ${cls}"><use href="#i-${id}"/></svg>`;
+
+const LEVELS = {
+  healthy: { cls: 'good', icon: 'check', word: 'Looks healthy' },
+  low: { cls: 'low', icon: 'alert', word: 'Small problem' },
+  medium: { cls: 'mid', icon: 'alert', word: 'Be careful' },
+  high: { cls: 'bad', icon: 'alert', word: 'Big problem' }
+};
+
+function infoCard(kind, iconId, title, text) {
+  return text ? `<div class="info ${kind}">${icon(iconId)}<div><h3>${title}</h3><p>${esc(text)}</p></div></div>` : '';
+}
+
+export function resultHtml(r) {
+  if (r.status === 'not_a_crop') {
+    return `<div class="level mid">${icon('alert')}<strong>This is not a crop photo</strong></div>
+      <p class="lead">Take a new photo of one sick leaf.</p>`;
+  }
+  const level = r.status === 'healthy' ? LEVELS.healthy : LEVELS[r.severity] || LEVELS.medium;
+  const steps = (r.actions_now || []).map((a, i) => `<li><span class="num">${i + 1}</span><span>${esc(a)}</span></li>`).join('');
+  return `
+    <div class="level ${level.cls}">${icon(level.icon)}<strong>${level.word}</strong></div>
+    ${r.issue_name ? `<h2 class="title">${esc(r.issue_name)}</h2>` : ''}
+    <p class="lead">${esc(r.summary)}</p>
+    <button class="listen" id="listenBtn">${icon('speaker')}<span>Listen</span></button>
+    ${steps ? `<h3 class="sub">Do this now</h3><ol class="steps">${steps}</ol>` : ''}
+    ${infoCard('organic', 'leaf', 'Cheap and natural', r.organic_treatment)}
+    ${infoCard('chem', 'drop', 'Medicine (be safe)', r.chemical_treatment)}
+    ${infoCard('prevent', 'shield', 'Next season', r.prevention)}
+    ${r.see_expert ? `<div class="expert">${icon('expert')}<p>Serious. Show this to your KVK officer.</p></div>` : ''}
+    <button class="ghost" id="againBtn">${icon('redo')}<span>Check another plant</span></button>`;
+}
+
+export function offlineHtml(advice, queued) {
+  const items = advice.map((a) => `<div class="info organic">${icon('leaf')}<div><h3>${esc(a.name)}</h3><p>${esc(a.signs)}</p><p><b>Do:</b> ${esc(a.action)}</p></div></div>`).join('');
+  return `<h2 class="title">${queued ? 'No internet' : 'Try again soon'}</h2>
+    <p class="lead">${queued ? 'Your photo will be checked when internet returns.' : 'The plant doctor is busy.'} Saved advice for your crop:</p>${items}`;
+}
+
+export function historyHtml(list) {
+  return list.map((e, i) => `<li data-i="${i}"><img src="${esc(e.thumb)}" alt=""><span>${esc(e.result.issue_name || (e.result.status === 'healthy' ? 'Healthy' : 'Check'))}</span><time>${esc(new Date(e.when).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }))}</time></li>`).join('');
+}
+
+export function speakText(r) {
+  const steps = (r.actions_now || []).join('. ');
+  return [r.issue_name, r.summary, steps && 'Do this now. ' + steps].filter(Boolean).join('. ');
+}
