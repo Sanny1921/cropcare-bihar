@@ -4,8 +4,8 @@
   "description": "AI crop health checkup from one photo. Built for Bihar farmers.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f7f0",
-  "theme_color": "#1b5e20",
+  "background_color": "#faf5ec",
+  "theme_color": "#54301a",
   "icons": [
     {
       "src": "/icon.svg",
