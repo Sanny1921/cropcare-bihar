@@ -1,9 +1,9 @@
 // Sends one photo to the server for diagnosis.
-export async function requestDiagnosis(image, crop) {
+export async function requestDiagnosis(image, crop, lang) {
   const res = await fetch('/api/diagnose', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ image, crop }),
+    body: JSON.stringify({ image, crop, lang }),
     signal: AbortSignal.timeout(40000)
   });
   if (!res.ok) throw new Error('server_' + res.status);
