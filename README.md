@@ -48,7 +48,7 @@ Phone (PWA)  --photo + crop + language-->  Node server  --one call-->  Gemini
 - The API key is only in a server environment variable. It is never in the code, the repo or the browser.
 - Requests are validated: JSON only, size limit (about 4 MB photo, 5 MB body), JPEG and base64 check, crop and language from fixed lists (so free text cannot reach the AI prompt).
 - Per-visitor rate limit on the AI endpoint.
-- Security headers: Content-Security-Policy (same-origin only), nosniff, no-referrer, permissions policy, frame blocking.
+- Security headers: Content-Security-Policy (same-origin only), nosniff, frame blocking, HSTS, no-referrer, permissions policy.
 - Static files are served only from the `public/` folder, with a path traversal check.
 - Errors sent to the browser are generic. Details never leave the server.
 - All text from the AI is escaped before it is shown.
@@ -74,7 +74,7 @@ Phone (PWA)  --photo + crop + language-->  Node server  --one call-->  Gemini
 npm test
 ```
 
-Uses the built-in Node test runner (no extra packages). 25 tests cover request validation, the AI reply cleaning (including the not-a-crop and no-leaf rules), the rate limiter, and the HTTP server (headers, path traversal, bad input, AI failure, rate limit).
+Uses the built-in Node test runner (no extra packages). 27 tests cover request validation, the AI reply cleaning (including the not-a-crop and no-leaf rules), the rate limiter, and the HTTP server (security headers, gzip, HEAD, path traversal, bad input, AI failure, rate limit).
 
 ## Structure
 
