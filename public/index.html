@@ -38,6 +38,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+<a class="skip" href="#app">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
@@ -62,7 +63,7 @@
 <header class="hero" role="banner">
   <div class="lang-switch" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
-    <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+    <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
   </div>
   <div class="hero-text">
     <h1>CropCare Bihar</h1>
@@ -75,26 +76,26 @@
     <g fill="none" stroke="#bbf7d0" stroke-width="3" stroke-linecap="round"><path d="M40 90V68M40 74c-6-2-8-6-8-10M40 74c6-2 8-6 8-10"/><path d="M90 90V70M90 76c-6-2-8-6-8-10M90 76c6-2 8-6 8-10"/><path d="M140 90V66M140 72c-6-2-8-6-8-10M140 72c6-2 8-6 8-10"/></g>
   </svg>
 </header>
-<div id="langGate" class="lang-gate" hidden>
+<div id="langGate" class="lang-gate" role="dialog" aria-modal="true" aria-labelledby="langTitle" hidden>
   <div class="lang-box">
-    <h2>Choose your language</h2>
+    <h2 id="langTitle">Choose your language</h2>
     <p class="lang-hi">अपनी भाषा चुनें</p>
     <button type="button" class="primary" data-pick="en">English</button>
-    <button type="button" class="primary alt" data-pick="hi">हिन्दी</button>
+    <button type="button" class="primary alt" data-pick="hi" lang="hi">हिन्दी</button>
   </div>
 </div>
-<div id="netStatus" class="net-status" hidden><span data-i18n="noNet">No internet. Saved advice works.</span></div>
+<div id="netStatus" class="net-status" role="status" hidden><span data-i18n="noNet">No internet. Saved advice works.</span></div>
 
-<main id="app">
+<main id="app" tabindex="-1">
   <section class="card" id="stepCrop">
-    <h2><span class="num">1</span> <span data-i18n="step1">Pick your crop</span></h2>
-    <div class="crops" id="crops" role="radiogroup" aria-label="Crop">
-      <button class="crop" data-crop="rice" role="radio"><span class="plate" style="background:#dcfce7"><svg class="ico"><use href="#i-rice"/></svg></span><span data-i18n="crop_rice">Rice</span></button>
-      <button class="crop" data-crop="wheat" role="radio"><span class="plate" style="background:#fef3c7"><svg class="ico"><use href="#i-wheat"/></svg></span><span data-i18n="crop_wheat">Wheat</span></button>
-      <button class="crop" data-crop="maize" role="radio"><span class="plate" style="background:#fde68a"><svg class="ico"><use href="#i-maize"/></svg></span><span data-i18n="crop_maize">Maize</span></button>
-      <button class="crop" data-crop="potato" role="radio"><span class="plate" style="background:#fde4cf"><svg class="ico"><use href="#i-potato"/></svg></span><span data-i18n="crop_potato">Potato</span></button>
-      <button class="crop" data-crop="mustard" role="radio"><span class="plate" style="background:#fef9c3"><svg class="ico"><use href="#i-mustard"/></svg></span><span data-i18n="crop_mustard">Mustard</span></button>
-      <button class="crop" data-crop="other" role="radio"><span class="plate" style="background:#e0f2fe"><svg class="ico"><use href="#i-plant"/></svg></span><span data-i18n="crop_other">Other</span></button>
+    <h2 id="step1Title"><span class="num">1</span> <span data-i18n="step1">Pick your crop</span></h2>
+    <div class="crops" id="crops" role="radiogroup" aria-labelledby="step1Title">
+      <button class="crop" data-crop="rice" role="radio" aria-checked="false"><span class="plate" style="background:#dcfce7"><svg class="ico"><use href="#i-rice"/></svg></span><span data-i18n="crop_rice">Rice</span></button>
+      <button class="crop" data-crop="wheat" role="radio" aria-checked="false"><span class="plate" style="background:#fef3c7"><svg class="ico"><use href="#i-wheat"/></svg></span><span data-i18n="crop_wheat">Wheat</span></button>
+      <button class="crop" data-crop="maize" role="radio" aria-checked="false"><span class="plate" style="background:#fde68a"><svg class="ico"><use href="#i-maize"/></svg></span><span data-i18n="crop_maize">Maize</span></button>
+      <button class="crop" data-crop="potato" role="radio" aria-checked="false"><span class="plate" style="background:#fde4cf"><svg class="ico"><use href="#i-potato"/></svg></span><span data-i18n="crop_potato">Potato</span></button>
+      <button class="crop" data-crop="mustard" role="radio" aria-checked="false"><span class="plate" style="background:#fef9c3"><svg class="ico"><use href="#i-mustard"/></svg></span><span data-i18n="crop_mustard">Mustard</span></button>
+      <button class="crop" data-crop="other" role="radio" aria-checked="false"><span class="plate" style="background:#e0f2fe"><svg class="ico"><use href="#i-plant"/></svg></span><span data-i18n="crop_other">Other</span></button>
     </div>
   </section>
 
@@ -114,11 +115,11 @@
     <svg class="ico"><use href="#i-check"/></svg>
     <span data-i18n="checkBtn">Check my crop</span>
   </button>
-  <div id="busy" class="busy" hidden><div class="bar"></div><span id="busyText" data-i18n="busy">Checking your crop...</span></div>
+  <div id="busy" class="busy" role="status" aria-live="polite" hidden><div class="bar"></div><span id="busyText" data-i18n="busy">Checking your crop...</span></div>
 
-  <section class="card" id="result" hidden></section>
+  <section class="card" id="result" aria-live="polite" tabindex="-1" hidden></section>
 
-  <section class="card" id="offline" hidden></section>
+  <section class="card" id="offline" aria-live="polite" tabindex="-1" hidden></section>
 
   <section class="card" id="historyCard" hidden>
     <h2><svg class="ico sm"><use href="#i-history"/></svg> <span data-i18n="pastChecks">Past checks</span></h2>
@@ -139,6 +140,7 @@
 </section>
 </main>
 
+<noscript><p class="noscript">CropCare Bihar needs JavaScript to check your crop photo. Please turn it on.</p></noscript>
 <footer role="contentinfo">Made by KREATION</footer>
 <script type="module" src="/js/app.js"></script>
 </body>
