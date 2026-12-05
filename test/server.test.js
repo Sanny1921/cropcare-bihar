@@ -29,7 +29,25 @@ test('home page is served with security headers', async () => {
     assert.equal(res.status, 200);
     assert.match(await res.text(), /CropCare Bihar/);
     assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(res.headers.get('x-frame-options'), 'DENY');
+    assert.match(res.headers.get('strict-transport-security'), /max-age=/);
     assert.match(res.headers.get('content-security-policy'), /default-src 'self'/);
+  });
+});
+
+test('static files are gzipped when the client accepts it', async () => {
+  await withServer(ok, async (base) => {
+    const res = await fetch(base + '/css/styles.css', { headers: { 'Accept-Encoding': 'gzip' } });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-encoding'), 'gzip');
+  });
+});
+
+test('HEAD returns headers with no body', async () => {
+  await withServer(ok, async (base) => {
+    const res = await fetch(base + '/', { method: 'HEAD' });
+    assert.equal(res.status, 200);
+    assert.equal(await res.text(), '');
   });
 });
 
