@@ -125,4 +125,8 @@ window.addEventListener('online', () => { paintNetwork(); sendQueued(); });
 window.addEventListener('offline', paintNetwork);
 paintNetwork();
 paintHistory();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+if ('serviceWorker' in navigator) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) location.reload(); });
+  navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
+}
