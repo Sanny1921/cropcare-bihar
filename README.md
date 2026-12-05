@@ -16,7 +16,7 @@ During the growing season a farmer sees something wrong on a leaf and has to gue
 ## Approach and logic
 
 1. The farmer picks a crop from big picture tiles. No typing is needed.
-2. The farmer takes a photo. The phone shrinks it (max 1024 px, JPEG) so a weak network can send it.
+2. The farmer takes a photo with the camera or picks one from the gallery. The phone shrinks it (max 1024 px, JPEG) so a weak network can send it. Big camera photos decode through createImageBitmap first, then an Image element, and finally the original file bytes, so a photo that fails one path still works.
 3. The server checks the request, then makes **one** call to Google Gemini (vision) with a fixed prompt. There is no agent loop and no tool use.
 4. The prompt makes the model answer only with JSON and set two safety flags:
    - `is_crop_photo`: false for selfies, objects, screenshots, blurry or dark photos. The app then shows "This does not look like a crop photo".
@@ -87,7 +87,7 @@ server/ratelimit.js  Per-visitor limit
 public/              Web app: index.html, css/, js/, sw.js, manifest, robots.txt, sitemap.xml
 public/js/app.js     Screen logic
 public/js/render.js  Result screens
-public/js/api.js     Photo shrinking and the request
+public/js/api.js     Photo shrinking with decode fallbacks, and the request
 public/js/i18n.js    English and Hindi text, language choice
 public/js/advice.js  Offline advice for common problems (English and Hindi)
 public/js/storage.js Past checks and the offline queue
