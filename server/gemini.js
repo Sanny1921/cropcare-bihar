@@ -7,6 +7,7 @@ const PROMPT = `You are a plant doctor for farmers in Bihar, India.
 Look at the crop photo. Reply with ONLY a JSON object, no markdown:
 {
   "is_crop_photo": true or false,
+  "plant_part_visible": true or false,
   "status": "healthy" | "issue" | "not_a_crop",
   "issue_name": "short name of the pest, disease or deficiency, or empty",
   "issue_type": "pest" | "disease" | "nutrient" | "weather" | "none",
@@ -19,7 +20,7 @@ Look at the crop photo. Reply with ONLY a JSON object, no markdown:
   "prevention": "one short tip for next season",
   "see_expert": true or false
 }
-Set is_crop_photo to true ONLY if the photo clearly shows a crop plant, a plant leaf, grain or a crop field. For a person, selfie, animal, object, screenshot, drawing, food, building, sky, or a photo too blurry or dark to judge, set is_crop_photo to false and status to not_a_crop. Never guess a diagnosis for a non-crop photo.
+Set is_crop_photo to true ONLY if the photo clearly shows a crop plant, a plant leaf, grain or a crop field. For a person, selfie, animal, object, screenshot, drawing, food, building, sky, or a photo too blurry or dark to judge, set is_crop_photo to false and status to not_a_crop. Set plant_part_visible to true ONLY if a growing plant part (leaf, stem, or the crop in a field) can be seen. A bulb, root, grain, fruit or vegetable alone, with no leaf or plant, is false. Never guess a diagnosis for a non-crop photo or when no plant part is visible.
 Rules: very simple English. Every sentence has at most 10 words. No hard words. If the photo is not a plant, use status not_a_crop.`;
 
 function isConfigured() {
@@ -48,6 +49,7 @@ async function diagnose(imageB64, crop) {
       const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
       const result = JSON.parse(text.replace(/```json|```/g, '').trim());
       if (result.is_crop_photo !== true || result.status === 'not_a_crop') return { status: 'not_a_crop' };
+      if (result.plant_part_visible !== true) return { status: 'no_leaf' };
       return result;
     } catch (err) {
       lastError = String(err.message || err);
