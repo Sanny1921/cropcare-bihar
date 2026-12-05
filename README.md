@@ -47,7 +47,7 @@ Phone (PWA)  --photo + crop + language-->  Node server  --one call-->  Gemini
 
 - The API key is only in a server environment variable. It is never in the code, the repo or the browser.
 - Requests are validated: JSON only, size limit (about 4 MB photo, 5 MB body), JPEG and base64 check, crop and language from fixed lists (so free text cannot reach the AI prompt).
-- Per-visitor rate limit on the AI endpoint.
+- Per-visitor rate limit on the AI endpoint, keyed on the address the host proxy appends (a faked header cannot dodge it). Slow or stalled requests time out.
 - Security headers: Content-Security-Policy (same-origin only), nosniff, frame blocking, HSTS, no-referrer, permissions policy.
 - Static files are served only from the `public/` folder, with a path traversal check.
 - Errors sent to the browser are generic. Details never leave the server.
@@ -74,7 +74,7 @@ Phone (PWA)  --photo + crop + language-->  Node server  --one call-->  Gemini
 npm test
 ```
 
-Uses the built-in Node test runner (no extra packages). 27 tests cover request validation, the AI reply cleaning (including the not-a-crop and no-leaf rules), the rate limiter, and the HTTP server (security headers, gzip, HEAD, path traversal, bad input, AI failure, rate limit).
+Uses the built-in Node test runner (no extra packages). 32 tests cover request validation, the AI reply cleaning (including the not-a-crop and no-leaf rules), the rate limiter (including spoofed headers and eviction), the Gemini call (multi-part reply, model fallback), and the HTTP server (security headers, gzip, HEAD, path traversal, bad input, AI failure, rate limit).
 
 ## Structure
 
@@ -107,3 +107,10 @@ Needs Node 18 or newer. No install step.
 ## Disclaimer
 
 This is guidance, not a guarantee. For serious cases the app tells the farmer to meet the local KVK officer.
+
+## Future work
+
+- More crops and local pest and disease names, checked with KVK experts.
+- Continuous integration to run `npm test` on every push.
+- Browser-side tests for the photo shrinking and the screens.
+- Confidence calibration, so low-confidence answers are measured against real field cases.
