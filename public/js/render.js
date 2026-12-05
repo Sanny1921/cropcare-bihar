@@ -14,6 +14,11 @@ function infoCard(kind, iconId, title, text) {
 }
 
 export function resultHtml(r, thumb) {
+  if (r.status === 'no_leaf') {
+    return `<div class="level mid">${icon('alert')}<strong>No leaf seen</strong></div>
+      <p class="lead">I cannot see a leaf in this photo. Please take a close photo of a leaf or plant.</p>
+      <button class="ghost" id="againBtn">${icon('redo')}<span>Try again</span></button>`;
+  }
   if (r.status === 'not_a_crop') {
     return `<div class="level mid">${icon('alert')}<strong>Not a crop photo</strong></div>
       <p class="lead">This does not look like a crop photo. Please take a clear photo of a leaf.</p>
