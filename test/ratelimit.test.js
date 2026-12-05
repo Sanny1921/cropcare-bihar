@@ -12,3 +12,11 @@ test('blocks after the limit and allows again after the window', () => {
   time = 1500;
   assert.equal(allow('a'), true);
 });
+
+test('evicts the oldest visitor instead of clearing everyone', () => {
+  const allow = createLimiter({ max: 1, windowMs: 60000, maxKeys: 2 });
+  allow('a'); allow('b'); allow('c');
+  assert.equal(allow('c'), false);
+  assert.equal(allow('b'), false);
+  assert.equal(allow('a'), true);
+});
