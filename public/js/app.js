@@ -2,7 +2,7 @@
 import { requestDiagnosis, compressPhoto, originalPhoto } from './api.js';
 import { adviceFor } from './advice.js';
 import { addHistory, getHistory, getQueue, setQueue } from './storage.js';
-import { t, getLang, setLang, hasChoice, speechLang, applyStatic } from './i18n.js';
+import { t, getLang, setLang, speechLang, applyStatic } from './i18n.js';
 import { resultHtml, errorHtml, offlineHtml, historyHtml, speakText } from './render.js';
 
 const $ = (id) => document.getElementById(id);
@@ -155,19 +155,12 @@ function refreshLanguage() {
 }
 
 document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.lang); refreshLanguage(); }));
-document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
-  setLang(b.dataset.pick);
-  $('langGate').hidden = true;
-  refreshLanguage();
-}));
 
 window.addEventListener('online', () => { paintNetwork(); sendQueued(); });
 window.addEventListener('offline', paintNetwork);
 paintNetwork();
 document.documentElement.lang = getLang();
 refreshLanguage();
-$('langGate').hidden = hasChoice();
-if (!hasChoice()) document.querySelector('[data-pick="en"]').focus();
 if ('serviceWorker' in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) location.reload(); });
