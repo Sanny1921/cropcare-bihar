@@ -18,9 +18,9 @@ function refreshButton() {
   el.checkBtn.disabled = !(state.photo && state.crop);
 }
 
-function showResult(r, thumb) {
+function showResult(r, thumb, crop = '') {
   el.offline.hidden = true;
-  el.result.innerHTML = resultHtml(r, thumb);
+  el.result.innerHTML = resultHtml(r, thumb, crop);
   el.result.hidden = false;
   el.result.scrollIntoView({ behavior: 'smooth' });
   el.result.focus({ preventScroll: true });
@@ -105,7 +105,7 @@ el.checkBtn.addEventListener('click', async () => {
     const result = await requestDiagnosis(photo.image, crop, getLang());
     addHistory({ when: Date.now(), crop, thumb: photo.thumb, result });
     paintHistory();
-    showResult(result, photo.thumb);
+    showResult(result, photo.thumb, crop);
   } catch {
     if (navigator.onLine) {
       el.offline.innerHTML = errorHtml();
@@ -125,7 +125,7 @@ el.checkBtn.addEventListener('click', async () => {
 el.history.addEventListener('click', (e) => {
   const li = e.target.closest('li');
   const entry = li && getHistory()[Number(li.dataset.i)];
-  if (entry) showResult(entry.result, entry.thumb);
+  if (entry) showResult(entry.result, entry.thumb, entry.crop);
 });
 
 async function sendQueued() {
@@ -136,7 +136,7 @@ async function sendQueued() {
     const result = await requestDiagnosis(item.image, item.crop, getLang());
     addHistory({ when: item.when, crop: item.crop, thumb: item.thumb, result });
     paintHistory();
-    showResult(result, item.thumb);
+    showResult(result, item.thumb, item.crop);
     sendQueued();
   } catch {
     setQueue([item, ...getQueue()]);
