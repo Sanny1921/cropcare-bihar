@@ -1,47 +1,43 @@
 # CropCare Bihar
 
-AI crop health checkup for farmers in Bihar. Take one photo of a sick leaf, get the likely problem, how serious it is, and what to do today - in simple English, on a basic smartphone, on a patchy network.
+A simple crop health check for farmers in Bihar. Pick the crop, take one photo of a sick leaf, and get clear advice: how serious it is, what to do now, a cheap natural option, a medicine option with a safety tip, and a tip for next season.
 
-Built for **PromptWars x Quad Patna** (AgriTech Bihar), 5 Dec 2026.
+Built solo for PromptWars x Quad Patna (AgriTech Bihar). Crop cycle stage: growing, pests and disease.
 
-## The problem
+## Made for village farmers
 
-Every season a farmer in Bihar spots something wrong with a crop and has to guess: pest, disease, or deficiency? A wrong guess costs the spray, the time, and sometimes the harvest. Expert help (KVK, agriculture officers) is far away and busy.
+- Big picture buttons for crops. No typing needed.
+- Three numbered steps. Short words. Red, yellow and green signs show how serious the problem is.
+- A Listen button reads the advice aloud.
+- Works on basic phones. The photo is shrunk on the phone before sending.
+- Weak network: if the internet drops, the photo waits on the phone and is sent later. Saved advice for common crop problems shows meanwhile.
+- Installable web app (PWA). Past checks stay on the phone.
 
-## What it does
+## How it works
 
-Crop cycle stage: **Growing - crop health checkups, pests and disease**.
+One photo goes to the server. The server makes a single Google Gemini vision call and returns structured advice. There is no agent loop and no tool use. The API key stays on the server.
 
-1. The farmer photographs the sick leaf or plant (camera or gallery).
-2. Optionally picks the crop (paddy, wheat, maize, potato, mustard, gram...) and describes what they see.
-3. The photo goes to a server-side AI plant doctor (Google Gemini vision).
-4. The app shows: the likely issue and type, severity, confidence, what to do now (3 steps), a low-cost organic option, a chemical option with a safety caution, prevention tips, and a "see an expert" flag when it looks serious.
-5. Past checkups are saved on the phone and readable offline.
+## Structure
 
-## Built for the field, not the demo
+```
+server/index.js    HTTP server: static files and POST /api/diagnose
+server/gemini.js   The one Gemini call and its prompt
+public/            Web app (index.html, css/, js/, sw.js, manifest)
+public/js/api.js       Photo shrinking and the diagnose request
+public/js/render.js    Result screens
+public/js/storage.js   Past checks and the offline queue
+public/js/advice.js    Offline advice for common problems
+```
 
-- **Basic smartphones:** vanilla HTML/CSS/JS, no frameworks, full page under 70 KB, installable as a PWA.
-- **Patchy internet:** the photo is compressed on the phone before upload; the app shell and an offline advice library (10 common Bihar crop problems) are cached by a service worker; if the network drops, the diagnosis queues on the phone and sends itself when the connection returns.
-- **Simple English:** short sentences, big text, clear buttons, icons instead of jargon.
-
-## Tech
-
-- Frontend: static PWA (service worker, manifest, localStorage history and queue)
-- Backend: zero-dependency Node.js server (`server.js`) serving the PWA and `POST /api/diagnose`
-- AI: Gemini `gemini-flash-lite-latest` vision via a server-side API key (never exposed to the client)
-- Hosting: free tier, key in server environment variable only
-
-## Run locally
+## Run
 
 ```bash
-GEMINI_API_KEY=your_key node server.js
+GEMINI_API_KEY=your_key npm start
 # open http://localhost:3000
 ```
 
-## API
-
-`POST /api/diagnose` with JSON `{ "image": "<base64 jpeg>", "crop": "Paddy (Rice)", "symptoms": "..." }` returns structured advice JSON (status, issue name/type, confidence, severity, actions, treatments, prevention, see_expert).
+No dependencies. Needs Node 18 or newer.
 
 ## Disclaimer
 
-Advice is guidance, not a guarantee. For serious spread the app tells the farmer to also contact the local KVK or agriculture officer.
+This is guidance, not a guarantee. For serious cases the app tells the farmer to meet the local KVK officer.
