@@ -11,6 +11,7 @@ Built solo for PromptWars x Quad Patna (AgriTech Bihar). Crop cycle stage: growi
 - A Listen button reads the advice aloud.
 - Works on basic phones. The photo is shrunk on the phone before sending.
 - Weak network: if the internet drops, the photo waits on the phone and is sent later. Saved advice for common crop problems shows meanwhile.
+- English and Hindi. A big language choice screen shows on the first visit, and a switch stays at the top. English is the default.
 - Installable web app (PWA). Past checks stay on the phone.
 
 ## How it works
@@ -26,7 +27,8 @@ public/            Web app (index.html, css/, js/, sw.js, manifest)
 public/js/api.js       Photo shrinking and the diagnose request
 public/js/render.js    Result screens
 public/js/storage.js   Past checks and the offline queue
-public/js/advice.js    Offline advice for common problems
+public/js/i18n.js      English and Hindi text, language choice
+public/js/advice.js    Offline advice for common problems (English and Hindi)
 public/robots.txt, sitemap.xml   Search engine files
 ```
 
