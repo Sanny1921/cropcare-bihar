@@ -1,5 +1,5 @@
 // Small in-memory limit per visitor, so one phone cannot use up the free AI quota.
-function createLimiter({ max, windowMs, now = Date.now }) {
+function createLimiter({ max, windowMs, maxKeys = 5000, now = Date.now }) {
   const hits = new Map();
   return function allow(key) {
     const t = now();
@@ -9,8 +9,9 @@ function createLimiter({ max, windowMs, now = Date.now }) {
       return false;
     }
     recent.push(t);
+    hits.delete(key); // re-insert so the oldest visitor is always first
     hits.set(key, recent);
-    if (hits.size > 5000) hits.clear();
+    if (hits.size > maxKeys) hits.delete(hits.keys().next().value);
     return true;
   };
 }
