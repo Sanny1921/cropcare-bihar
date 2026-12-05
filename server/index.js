@@ -40,10 +40,10 @@ function handleDiagnose(req, res) {
     if (err) return sendJson(res, 413, { error: 'photo_too_large' });
     let payload;
     try { payload = JSON.parse(buf.toString('utf8')); } catch { return sendJson(res, 400, { error: 'bad_request' }); }
-    const { image, crop } = payload || {};
+    const { image, crop, lang } = payload || {};
     if (typeof image !== 'string' || image.length < 1000) return sendJson(res, 400, { error: 'no_photo' });
     try {
-      sendJson(res, 200, await diagnose(image, String(crop || '').slice(0, 60)));
+      sendJson(res, 200, await diagnose(image, String(crop || '').slice(0, 60), lang === 'hi' ? 'hi' : 'en'));
     } catch (e) {
       sendJson(res, 502, { error: 'diagnosis_failed' });
     }
