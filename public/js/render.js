@@ -10,10 +10,10 @@ const LEVELS = {
 };
 
 function infoCard(kind, iconId, title, text) {
-  return text ? `<div class="info ${kind}">${icon(iconId)}<div><h3>${title}</h3><p>${esc(text)}</p></div></div>` : '';
+  return text ? `<div class="info ${kind}"><span class="plate">${icon(iconId)}</span><div><h3>${title}</h3><p>${esc(text)}</p></div></div>` : '';
 }
 
-export function resultHtml(r) {
+export function resultHtml(r, thumb) {
   if (r.status === 'not_a_crop') {
     return `<div class="level mid">${icon('alert')}<strong>This is not a crop photo</strong></div>
       <p class="lead">Take a new photo of one sick leaf.</p>`;
@@ -22,8 +22,7 @@ export function resultHtml(r) {
   const steps = (r.actions_now || []).map((a, i) => `<li><span class="num">${i + 1}</span><span>${esc(a)}</span></li>`).join('');
   return `
     <div class="level ${level.cls}">${icon(level.icon)}<strong>${level.word}</strong></div>
-    ${r.issue_name ? `<h2 class="title">${esc(r.issue_name)}</h2>` : ''}
-    <p class="lead">${esc(r.summary)}</p>
+    <div class="diag">${thumb ? `<img src="${esc(thumb)}" alt="Your crop">` : ''}<div>${r.issue_name ? `<h2 class="title">${esc(r.issue_name)}</h2>` : ''}<p class="lead">${esc(r.summary)}</p></div></div>
     <button class="listen" id="listenBtn">${icon('speaker')}<span>Listen</span></button>
     ${steps ? `<h3 class="sub">Do this now</h3><ol class="steps">${steps}</ol>` : ''}
     ${infoCard('organic', 'leaf', 'Cheap and natural', r.organic_treatment)}
@@ -34,7 +33,7 @@ export function resultHtml(r) {
 }
 
 export function offlineHtml(advice, queued) {
-  const items = advice.map((a) => `<div class="info organic">${icon('leaf')}<div><h3>${esc(a.name)}</h3><p>${esc(a.signs)}</p><p><b>Do:</b> ${esc(a.action)}</p></div></div>`).join('');
+  const items = advice.map((a) => `<div class="info organic"><span class="plate">${icon('leaf')}</span><div><h3>${esc(a.name)}</h3><p>${esc(a.signs)}</p><p><b>Do:</b> ${esc(a.action)}</p></div></div>`).join('');
   return `<h2 class="title">${queued ? 'No internet' : 'Try again soon'}</h2>
     <p class="lead">${queued ? 'Your photo will be checked when internet returns.' : 'The plant doctor is busy.'} Saved advice for your crop:</p>${items}`;
 }
