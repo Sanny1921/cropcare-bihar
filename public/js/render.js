@@ -30,13 +30,15 @@ export function resultHtml(r, thumb) {
   const steps = (r.actions_now || []).map((a, i) => `<li><span class="num">${i + 1}</span><span>${esc(a)}</span></li>`).join('');
   return `
     <div class="level ${level.cls}">${icon(level.icon)}<strong>${t(level.word)}</strong></div>
-    <div class="diag">${thumb ? `<img src="${esc(thumb)}" alt="Your crop">` : ''}<div>${r.issue_name ? `<h2 class="title">${esc(r.issue_name)}</h2>` : ''}<p class="lead">${esc(r.summary)}</p></div></div>
+    <div class="diag">${thumb ? `<img src="${esc(thumb)}" alt="${t('altCrop')}">` : ''}<div>${r.issue_name ? `<h2 class="title">${esc(r.issue_name)}</h2>` : ''}<p class="lead">${esc(r.summary)}</p></div></div>
     <button class="listen" id="listenBtn">${icon('speaker')}<span>${t('listen')}</span></button>
     ${steps ? `<h3 class="sub">${t('doNow')}</h3><ol class="steps">${steps}</ol>` : ''}
     ${infoCard('organic', 'leaf', t('cheap'), r.organic_treatment)}
     ${infoCard('chem', 'drop', t('medicine'), r.chemical_treatment)}
     ${infoCard('prevent', 'shield', t('nextSeason'), r.prevention)}
+    ${r.confidence < 0.6 ? `<div class="expert low-conf">${icon('alert')}<p>${t('lowConf')}</p></div>` : ''}
     ${r.see_expert ? `<div class="expert">${icon('expert')}<p>${t('expert')}</p></div>` : ''}
+    <p class="disclaimer">${t('disclaimer')}</p>
     <button class="ghost" id="againBtn">${icon('redo')}<span>${t('another')}</span></button>`;
 }
 
