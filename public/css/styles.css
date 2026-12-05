@@ -115,3 +115,5 @@ footer { text-align: center; font-size: .9rem; color: var(--muted); padding: 4px
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
 }
+.disclaimer { margin-top: 14px; font-size: .9rem; color: var(--muted); text-align: center; }
+.expert.low-conf { background: #fefce8; border-color: #eab308; color: #713f12; }
