@@ -60,9 +60,13 @@
 </svg>
 
 <header class="hero" role="banner">
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+  </div>
   <div class="hero-text">
     <h1>CropCare Bihar</h1>
-    <p>Check your crop with one photo</p>
+    <p data-i18n="tagline">Check your crop with one photo</p>
   </div>
   <svg class="field" viewBox="0 0 360 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <circle cx="300" cy="28" r="16" fill="#f5b301"/>
@@ -71,59 +75,67 @@
     <g fill="none" stroke="#bbf7d0" stroke-width="3" stroke-linecap="round"><path d="M40 90V68M40 74c-6-2-8-6-8-10M40 74c6-2 8-6 8-10"/><path d="M90 90V70M90 76c-6-2-8-6-8-10M90 76c6-2 8-6 8-10"/><path d="M140 90V66M140 72c-6-2-8-6-8-10M140 72c6-2 8-6 8-10"/></g>
   </svg>
 </header>
-<div id="netStatus" class="net-status" hidden>No internet. Saved advice works.</div>
+<div id="langGate" class="lang-gate" hidden>
+  <div class="lang-box">
+    <h2>Choose your language</h2>
+    <p class="lang-hi">अपनी भाषा चुनें</p>
+    <button type="button" class="primary" data-pick="en">English</button>
+    <button type="button" class="primary alt" data-pick="hi">हिन्दी</button>
+  </div>
+</div>
+<div id="netStatus" class="net-status" hidden><span data-i18n="noNet">No internet. Saved advice works.</span></div>
 
 <main id="app">
   <section class="card" id="stepCrop">
-    <h2><span class="num">1</span> Pick your crop</h2>
+    <h2><span class="num">1</span> <span data-i18n="step1">Pick your crop</span></h2>
     <div class="crops" id="crops" role="radiogroup" aria-label="Crop">
-      <button class="crop" data-crop="rice" role="radio"><span class="plate" style="background:#dcfce7"><svg class="ico"><use href="#i-rice"/></svg></span><span>Rice</span></button>
-      <button class="crop" data-crop="wheat" role="radio"><span class="plate" style="background:#fef3c7"><svg class="ico"><use href="#i-wheat"/></svg></span><span>Wheat</span></button>
-      <button class="crop" data-crop="maize" role="radio"><span class="plate" style="background:#fde68a"><svg class="ico"><use href="#i-maize"/></svg></span><span>Maize</span></button>
-      <button class="crop" data-crop="potato" role="radio"><span class="plate" style="background:#fde4cf"><svg class="ico"><use href="#i-potato"/></svg></span><span>Potato</span></button>
-      <button class="crop" data-crop="mustard" role="radio"><span class="plate" style="background:#fef9c3"><svg class="ico"><use href="#i-mustard"/></svg></span><span>Mustard</span></button>
-      <button class="crop" data-crop="other" role="radio"><span class="plate" style="background:#e0f2fe"><svg class="ico"><use href="#i-plant"/></svg></span><span>Other</span></button>
+      <button class="crop" data-crop="rice" role="radio"><span class="plate" style="background:#dcfce7"><svg class="ico"><use href="#i-rice"/></svg></span><span data-i18n="crop_rice">Rice</span></button>
+      <button class="crop" data-crop="wheat" role="radio"><span class="plate" style="background:#fef3c7"><svg class="ico"><use href="#i-wheat"/></svg></span><span data-i18n="crop_wheat">Wheat</span></button>
+      <button class="crop" data-crop="maize" role="radio"><span class="plate" style="background:#fde68a"><svg class="ico"><use href="#i-maize"/></svg></span><span data-i18n="crop_maize">Maize</span></button>
+      <button class="crop" data-crop="potato" role="radio"><span class="plate" style="background:#fde4cf"><svg class="ico"><use href="#i-potato"/></svg></span><span data-i18n="crop_potato">Potato</span></button>
+      <button class="crop" data-crop="mustard" role="radio"><span class="plate" style="background:#fef9c3"><svg class="ico"><use href="#i-mustard"/></svg></span><span data-i18n="crop_mustard">Mustard</span></button>
+      <button class="crop" data-crop="other" role="radio"><span class="plate" style="background:#e0f2fe"><svg class="ico"><use href="#i-plant"/></svg></span><span data-i18n="crop_other">Other</span></button>
     </div>
   </section>
 
   <section class="card" id="stepPhoto">
-    <h2><span class="num">2</span> Take a photo</h2>
+    <h2><span class="num">2</span> <span data-i18n="step2">Take a photo</span></h2>
     <label class="photo-btn" for="photoInput">
       <img id="preview" alt="Photo of your crop leaf" hidden>
       <svg class="ico" id="cameraIcon"><use href="#i-camera"/></svg>
-      <span id="photoLabel">Open camera</span>
+      <span id="photoLabel" data-i18n="openCamera">Open camera</span>
     </label>
     <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
-    <p class="hint">Hold close. Use daylight. Show one sick leaf.</p>
+    <p class="hint" data-i18n="hint">Hold close. Use daylight. Show one sick leaf.</p>
   </section>
 
-  <p class="step3"><span class="num">3</span> Then press the button</p>
+  <p class="step3"><span class="num">3</span> <span data-i18n="step3">Then press the button</span></p>
   <button id="checkBtn" class="primary" disabled>
     <svg class="ico"><use href="#i-check"/></svg>
-    <span>Check my crop</span>
+    <span data-i18n="checkBtn">Check my crop</span>
   </button>
-  <div id="busy" class="busy" hidden><div class="bar"></div><span id="busyText">Checking your crop...</span></div>
+  <div id="busy" class="busy" hidden><div class="bar"></div><span id="busyText" data-i18n="busy">Checking your crop...</span></div>
 
   <section class="card" id="result" hidden></section>
 
   <section class="card" id="offline" hidden></section>
 
   <section class="card" id="historyCard" hidden>
-    <h2><svg class="ico sm"><use href="#i-history"/></svg> Past checks</h2>
+    <h2><svg class="ico sm"><use href="#i-history"/></svg> <span data-i18n="pastChecks">Past checks</span></h2>
     <ul id="history" class="history"></ul>
   </section>
 
 <section class="about" aria-labelledby="aboutTitle">
-  <h2 id="aboutTitle">About CropCare Bihar</h2>
-  <p>Many farmers in Bihar lose crops to pests and disease because they cannot tell what is wrong in time. Expert help is far away.</p>
-  <p>CropCare Bihar is a free web app. You pick your crop and take one photo of a sick leaf. An AI plant doctor tells you the problem, how serious it is, and what to do.</p>
-  <h3>How it works</h3>
+  <h2 id="aboutTitle" data-i18n="aboutTitle">About CropCare Bihar</h2>
+  <p data-i18n="about1">Many farmers in Bihar lose crops to pests and disease because they cannot tell what is wrong in time. Expert help is far away.</p>
+  <p data-i18n="about2">CropCare Bihar is a free web app. You pick your crop and take one photo of a sick leaf. An AI plant doctor tells you the problem, how serious it is, and what to do.</p>
+  <h3 data-i18n="howTitle">How it works</h3>
   <ol>
-    <li>Pick your crop: rice, wheat, maize, potato, mustard or other.</li>
-    <li>Take a photo of one sick leaf in daylight.</li>
-    <li>Get simple steps, a cheap natural option, a medicine option with a safety tip, and a tip for next season.</li>
+    <li data-i18n="how1">Pick your crop: rice, wheat, maize, potato, mustard or other.</li>
+    <li data-i18n="how2">Take a photo of one sick leaf in daylight.</li>
+    <li data-i18n="how3">Get simple steps, a cheap natural option, a medicine option with a safety tip, and a tip for next season.</li>
   </ol>
-  <p>It works on basic phones and weak networks. Photos are made small on the phone. If the internet drops, the photo waits and is sent later. Saved advice for common crop problems works offline.</p>
+  <p data-i18n="about3">It works on basic phones and weak networks. Photos are made small on the phone. If the internet drops, the photo waits and is sent later. Saved advice for common crop problems works offline.</p>
 </section>
 </main>
 
