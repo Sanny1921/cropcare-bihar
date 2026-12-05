@@ -1,6 +1,6 @@
 // Keeps the app available without internet. API calls always use the network.
-const CACHE = 'ccb-v4';
-const SHELL = ['/', '/css/styles.css', '/js/app.js', '/js/api.js', '/js/advice.js', '/js/render.js', '/js/storage.js', '/manifest.webmanifest', '/icon.svg'];
+const CACHE = 'ccb-v5';
+const SHELL = ['/', '/css/styles.css', '/js/app.js', '/js/api.js', '/js/advice.js', '/js/render.js', '/js/storage.js', '/js/i18n.js', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
