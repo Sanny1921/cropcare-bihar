@@ -18,7 +18,7 @@ function infoCard(kind, iconId, title, text) {
 function mismatchHtml(r, chosen) {
   const main = ['rice', 'wheat', 'maize', 'potato', 'mustard'];
   if (!main.includes(chosen) || !main.includes(r.detected_crop) || r.detected_crop === chosen) return '';
-  const text = t('cropMismatch').replace('{seen}', t('crop_' + r.detected_crop)).replace('{chosen}', t('crop_' + chosen));
+  const text = t('cropMismatch').replaceAll('{seen}', t('crop_' + r.detected_crop)).replace('{chosen}', t('crop_' + chosen));
   return `<div class="expert mismatch">${icon('alert')}<p>${esc(text)}</p></div>`;
 }
 
