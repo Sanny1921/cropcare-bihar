@@ -15,9 +15,9 @@ function refreshButton() {
   el.checkBtn.disabled = !(state.photo && state.crop);
 }
 
-function showResult(r) {
+function showResult(r, thumb) {
   el.offline.hidden = true;
-  el.result.innerHTML = resultHtml(r);
+  el.result.innerHTML = resultHtml(r, thumb);
   el.result.hidden = false;
   el.result.scrollIntoView({ behavior: 'smooth' });
   $('againBtn')?.addEventListener('click', reset);
@@ -83,7 +83,7 @@ el.checkBtn.addEventListener('click', async () => {
     const result = await requestDiagnosis(photo.image, crop);
     addHistory({ when: Date.now(), crop, thumb: photo.thumb, result });
     paintHistory();
-    showResult(result);
+    showResult(result, photo.thumb);
   } catch {
     const queued = !navigator.onLine;
     if (queued) setQueue([...getQueue(), { when: Date.now(), crop, ...photo }]);
@@ -99,7 +99,7 @@ el.checkBtn.addEventListener('click', async () => {
 el.history.addEventListener('click', (e) => {
   const li = e.target.closest('li');
   const entry = li && getHistory()[Number(li.dataset.i)];
-  if (entry) showResult(entry.result);
+  if (entry) showResult(entry.result, entry.thumb);
 });
 
 async function sendQueued() {
@@ -110,7 +110,7 @@ async function sendQueued() {
     const result = await requestDiagnosis(item.image, item.crop);
     addHistory({ when: item.when, crop: item.crop, thumb: item.thumb, result });
     paintHistory();
-    showResult(result);
+    showResult(result, item.thumb);
     sendQueued();
   } catch {
     setQueue([item, ...getQueue()]);
